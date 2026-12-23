@@ -2,14 +2,76 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://canmypcrun.com/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://canmypcrun.com/games</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://canmypcrun.com/game/gta-5-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/grand-theft-auto-v-legacy-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/counter-strike-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://canmypcrun.com/game/red-dead-redemption-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://canmypcrun.com/game/fortnite-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/pubg-battlegrounds-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/elden-ring-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://canmypcrun.com/game/cyberpunk-2077-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/dota-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/apex-legends-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/the-witcher-3-wild-hunt-remastered-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/baldur-s-gate-3-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/black-myth-wukong-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/helldivers-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/hogwarts-legacy-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/god-of-war-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/forza-horizon-5-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/the-elder-scrolls-v-skyrim-special-edition-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/fallout-4-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/destiny-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/rust-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/ark-survival-evolved-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/warframe-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/sekiro-shadows-die-twice-goty-edition-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/doom-eternal-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/marvel-s-spider-man-remastered-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/starfield-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/terraria-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/stardew-valley-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/hollow-knight-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/hades-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/portal-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/left-4-dead-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/team-fortress-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/among-us-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/lethal-company-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/palworld-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/cities-skylines-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/sid-meier-s-civilization-vi-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/euro-truck-simulator-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/need-for-speed-heat-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/dark-souls-iii-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/grand-theft-auto-iv-the-complete-edition-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/war-thunder-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/fortnite-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://canmypcrun.com/game/valorant-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://canmypcrun.com/game/minecraft-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://canmypcrun.com/game/elden-ring-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://canmypcrun.com/game/counter-strike-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/fall-guys-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/star-wars-jedi-fallen-order-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/sea-of-thieves-2026-edition-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/the-sims-4-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/battlefield-v-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/battlefield-4-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/halo-infinite-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/sons-of-the-forest-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/lost-ark-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/star-wars-jedi-survivor-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/the-last-of-us-part-i-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/call-of-duty-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/resident-evil-4-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/half-life-2-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/dayz-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/overwatch-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/counter-strike-source-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/no-mans-sky-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/the-elder-scrolls-online-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/tom-clancys-rainbow-six-siege-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/dead-by-daylight-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/portal-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/garrys-mod-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/sid-meiers-civilization-v-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://canmypcrun.com/game/halo-the-master-chief-collection-pc-requirements</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://canmypcrun.com/analyzer</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://canmypcrun.com/fps-calculator</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://canmypcrun.com/pc-builder</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

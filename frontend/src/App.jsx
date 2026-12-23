@@ -16,32 +16,66 @@ import Legal from './pages/Legal.jsx'
 import Account from './pages/Account.jsx'
 import Admin from './pages/Admin.jsx'
 
+const FOOTER_GROUPS = [
+  {
+    heading: 'Tools',
+    links: [
+      { to: '/analyzer', label: 'Can My PC Run It?' },
+      { to: '/fps-calculator', label: 'FPS Calculator' },
+      { to: '/compare', label: 'Compare & Bottleneck' },
+      { to: '/pc-builder', label: 'PC Builder' },
+      { to: '/games', label: 'Game Database' },
+    ],
+  },
+  {
+    heading: 'Discover',
+    links: [
+      { to: '/recommendations', label: 'Recommendations' },
+      { to: '/hardware', label: 'Hardware' },
+      { to: '/guides', label: 'Guides & Best PCs' },
+      { to: '/low-end-pcs', label: 'Low-End PCs' },
+      { to: '/account', label: 'My Account' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { to: '/about', label: 'About' },
+      { to: '/privacy', label: 'Privacy' },
+      { to: '/terms', label: 'Terms' },
+      { to: '/disclaimer', label: 'Disclaimer' },
+      { to: '/contact', label: 'Contact' },
+    ],
+  },
+]
+
 function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-800 bg-slate-950/60">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8">
+    <footer className="mt-16 border-t border-line bg-panel/60">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-bold text-white">CanMyPCRun</p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="font-display text-lg font-bold text-ink">CanMyPCRun</p>
+          <p className="mt-2 text-sm text-dim">
             Can my PC run it? Check game compatibility &amp; FPS — free, no download.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-5 text-sm">
-          <Link to="/about" className="text-slate-300 hover:text-white">About</Link>
-          <Link to="/privacy" className="text-slate-300 hover:text-white">Privacy</Link>
-          <Link to="/terms" className="text-slate-300 hover:text-white">Terms</Link>
-          <Link to="/disclaimer" className="text-slate-300 hover:text-white">Disclaimer</Link>
-          <Link to="/contact" className="text-slate-300 hover:text-white">Contact</Link>
-          <Link to="/games" className="text-slate-300 hover:text-white">Games</Link>
-          <Link to="/analyzer" className="text-slate-300 hover:text-white">PC Analyzer</Link>
-          <Link to="/compare" className="text-slate-300 hover:text-white">Compare</Link>
-          <Link to="/guides" className="text-slate-300 hover:text-white">Guides</Link>
-          <Link to="/low-end-pcs" className="text-slate-300 hover:text-white">Low-End PCs</Link>
-          <Link to="/account" className="text-slate-300 hover:text-white">My Account</Link>
-        </nav>
+        {FOOTER_GROUPS.map((group) => (
+          <nav key={group.heading} aria-label={group.heading}>
+            <p className="text-sm font-bold uppercase tracking-widest text-accent">{group.heading}</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {group.links.map((l) => (
+                <li key={l.to + l.label}>
+                  <Link to={l.to} className="text-dim hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-      <p className="border-t border-slate-800 px-4 py-4 text-center text-xs text-slate-600">
-        FPS figures are estimates, not benchmarks. Game titles and requirements belong to their respective publishers.
+      <p className="border-t border-line px-4 py-4 text-center text-xs text-dim">
+        FPS figures are modelled estimates, not benchmarks. Requirements are the publishers’ own, via Steam.
       </p>
     </footer>
   )
@@ -50,7 +84,7 @@ function Footer() {
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-[#0a0f1e] text-slate-100">
+      <div className="flex min-h-screen flex-col bg-night text-ink">
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -79,7 +113,7 @@ export default function App() {
               element={
                 <div className="mx-auto max-w-7xl px-4 py-16 text-center">
                   <h1 className="text-2xl font-bold text-white">Page not found</h1>
-                  <Link to="/" className="mt-4 inline-block font-semibold text-green-400">Back to home →</Link>
+                  <Link to="/" className="mt-4 inline-block font-semibold text-accent">Back to home →</Link>
                 </div>
               }
             />

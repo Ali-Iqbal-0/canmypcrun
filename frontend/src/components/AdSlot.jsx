@@ -8,10 +8,10 @@
 
 export default function AdSlot({ slot = 'leaderboard', label = 'Advertisement' }) {
   return (
-    <div className="my-8 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 px-4 py-6 text-center">
+    <div className="notch my-8 border border-dashed border-line bg-panel/40 px-4 py-6 text-center">
       {/* AdSense placeholder — paste your AdSense <ins> code here after approval. No ad is served yet. */}
-      <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">{label}</p>
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="text-xs font-semibold uppercase tracking-widest text-dim">{label}</p>
+      <p className="mt-1 text-sm text-dim">
         Ad slot: {slot} — reserved for Google AdSense. No ad is shown until AdSense is approved and the code is pasted here.
       </p>
     </div>
@@ -22,7 +22,7 @@ export default function AdSlot({ slot = 'leaderboard', label = 'Advertisement' }
 // real affiliate URL is supplied — no fake "buy" link is ever shown.
 export function AffiliatePlaceholder({ product }) {
   return (
-    <span className="text-sm text-slate-500">
+    <span className="text-sm text-dim">
       Affiliate link for {product} — not live yet. Join an affiliate programme
       (e.g. Amazon Associates) and replace this placeholder with your real link.
     </span>

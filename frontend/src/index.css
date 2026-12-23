@@ -1,15 +1,52 @@
 @import "tailwindcss";
 
+@theme {
+  --color-night: #060a13;
+  --color-panel: #0b1220;
+  --color-panel2: #101a2e;
+  --color-ink: #e6edf7;
+  --color-dim: #94a3b8;
+  --color-line: #1e2a42;
+  --color-accent: #22d3ee;
+  --color-lime: #a3e635;
+  --color-amber: #f59e0b;
+  --color-danger: #f87171;
+  --font-display: "Chakra Petch", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
 :root {
   color-scheme: dark;
 }
 
 body {
-  background-color: #0a0f1e;
-  color: #f1f5f9;
+  background-color: #060a13;
+  color: #e6edf7;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Chakra Petch", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Notched corners for cards and primary buttons */
+.notch {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.notch-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* Subtle blueprint grid for the hero (CSS lines only, no image) */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
 }
 
 /* Custom scrollbar */
@@ -18,21 +55,29 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0f1e;
+  background: #060a13;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #1e2a42;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #22d3ee;
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #334155 #0a0f1e;
+  scrollbar-color: #1e2a42 #060a13;
 }
 
 ::selection {
-  background: #22c55e;
-  color: #052e16;
+  background: #22d3ee;
+  color: #060a13;
+}
+
+/* Horizontal-scroll nav row on small screens: no page overflow */
+.nav-scroll {
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar {
+  display: none;
 }

@@ -1,6 +1,10 @@
 # CanMyPCRun — PC Gaming Analyzer & Compatibility Platform
 
-> **Phase 1–2 foundation + Vercel-ready — complete and verified 23 Dec 2026.**
+> **Preview parity — complete and verified 23 Dec 2026.** The live site now
+> matches the preview Space Ali saw: same dark theme, same homepage analyzer,
+> 70 games (42 Steam titles from the preview catalog + 25 more from Steam's
+> public API + Fortnite / Valorant / Minecraft), 108 CPUs, 120 GPUs.
+> Deploy guide: `DEPLOY.md` (free Vercel Hobby, $0). Live: https://canmypcrun-lac.vercel.app
 > Deploy guide: `DEPLOY.md` (free Vercel Hobby, $0 — nothing is deployed yet; Ali connects Vercel).
 > Frontend: React.js + Vite + Tailwind CSS · Backend: Node.js + Express.js · DB: MongoDB Atlas (Mongoose, seed-mode fallback) · Axios · Recharts
 
@@ -11,8 +15,8 @@
 | Frontend (`frontend/`) | Vite React app, dark gaming theme, pages: Home, Game Database, Game Detail (`/game/:slug`), Analyzer, FPS Calculator, PC Builder, Recommendations, Hardware Database, Compare & Bottleneck (`/compare`), Guides (`/guides`), Low-End PCs (`/low-end-pcs`), About, Privacy/Terms/Disclaimer/Contact, Account (local), Admin (local) |
 | Backend (`backend/`) | Express API (`backend/app.js`, also served as a Vercel serverless function via `api/index.js`), runs with or without MongoDB (seed mode) |
 | Deploy | `vercel.json` (root) + `frontend/vercel.json`, `.vercelignore`, `DEPLOY.md` — free Vercel Hobby, no env vars required |
-| Game data | 8 games, publisher system requirements only |
-| Hardware DB | 5 CPUs, 6 GPUs with tier scores |
+| Game data | 70 games — 42 from the preview's Steam catalog, 25 more fetched live from Steam's public appdetails API, plus Fortnite / Valorant / Minecraft (publisher specs). Requirements are the publishers' own (via Steam); cover art is the Steam CDN header image. |
+| Hardware DB | 108 CPUs (Core 2 Quad Q6600 → Ryzen 9 9950X / Core Ultra 9 285K) and 120 GPUs (GeForce 9800 GT → RTX 5090, RX 400–9070 XT, Intel Arc/Iris/UHD), tier scores 0–100. Baselines unchanged: i5-12400F = 72, RTX 2060 6GB = 65. |
 | Compatibility engine | Documented scoring — CPU 30%, GPU 40%, RAM 15%, VRAM 10%, Storage/OS 5% |
 | FPS estimator | Estimates only, always labelled `Estimated — Low confidence`. No fabricated benchmarks. Benchmark collection starts empty by design. |
 | SEO | `robots.txt`, `sitemap.xml`, per-game meta titles/descriptions, JSON-LD VideoGame schema, canonical slugs |
@@ -41,7 +45,7 @@ To use a real database, copy `backend/.env.example` to `backend/.env` and set `M
 |---|---|
 | `GET /api/health` | Status + mode (`seed` / `db`) |
 | `GET /api/games` | All games |
-| `GET /api/games/:slug` | One game, e.g. `gta-5-pc-requirements` |
+| `GET /api/games/:slug` | One game, e.g. `grand-theft-auto-v-legacy-pc-requirements` |
 | `GET /api/hardware/cpus` / `/api/hardware/gpus` | Hardware DB |
 | `POST /api/analyze` | `{slug, pc:{cpu,gpu,ram,vram,storage,os}}` → score, tier, breakdown, bottleneck, reasons |
 | `POST /api/fps-estimate` | `{slug, pc, resolution, settings}` → estimated FPS range |
@@ -81,7 +85,7 @@ returned as avg/min/max with `confidence: 'Low'`.
 
 ## Test PC — verified 23 Dec 2026
 
-Preset: **Intel Core i5-12400F + ASUS Dual RTX 2060 OC 6GB + 16 GB RAM**
+Preset: **Intel Core i5-12400F + NVIDIA RTX 2060 6GB + 16 GB RAM + 512 GB + Windows 11**
 
 | Game | Score | Tier |
 |---|---|---|
@@ -90,12 +94,31 @@ Preset: **Intel Core i5-12400F + ASUS Dual RTX 2060 OC 6GB + 16 GB RAM**
 | Elden Ring | **75** | Good Compatibility — FPS est. 1080p High 81 avg (65–97), Low confidence |
 
 Verified 23 Dec 2026 by the parity script (`/tmp/parity.mjs`): frontend and
-backend produce **identical** scores, tiers, bottlenecks and FPS for all 8
-games × all resolutions × all settings (0 mismatches). GTA 5 breakdown now:
+backend produce **identical** scores, tiers, bottlenecks and FPS for all 70
+games × all resolutions × all settings (1,120 checks, 0 mismatches). GTA 5 breakdown now:
 CPU 100, GPU 100, RAM 100, VRAM 100, Storage/OS 100 (saturating model — the
 Test PC is far above GTA 5's recommended specs). RDR2 breakdown: CPU 94,
 GPU 93, RAM 100, VRAM 100, Storage/OS 100. Bottleneck is the lowest raw
 component score (GTA 5: CPU at 100 — effectively no bottleneck; RDR2: GPU).
+
+## How game scores are derived (preview-parity data notes)
+
+- Game min/rec tier scores are derived by fuzzy-matching the requirement text
+  against the hardware DB (first listed alternative wins; Steam's current
+  text is used, so Cyberpunk 2077 now uses its updated requirements:
+  min i7-6700 / Ryzen 5 1600, rec i7-12700 / RTX 2060 Super).
+- VRAM uses the **lowest** VRAM among the listed alternatives (conservative:
+  RDR2 rec lists GTX 1060 6GB / RX 480 4GB, so rec VRAM is 4GB).
+- Where Steam lists no recommended requirements (11 titles, e.g. CS2, Dota 2,
+  Portal 2), rec = min and `recAvailable` is false — nothing is invented.
+- For very old games Steam states requirements only in prose
+  (e.g. '1.7 GHz Processor, 512MB RAM, DirectX 8.1 level Graphics Card');
+  those are parsed heuristically and flagged in the conversion script
+  (`/tmp/convert.py`, fallback log). CS: Source and Portal have no storage
+  figure on Steam, so 20GB is used and flagged here.
+- Sitemap covers all 70 game pages + compare routes + guides + low-end hub
+  (98 URLs total). Theme: bg #060a13, cyan #22d3ee, lime #a3e635,
+  Chakra Petch display font, notched corners, blueprint-grid hero.
 
 ## MVP cost — $0/month
 
