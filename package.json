@@ -1,0 +1,1 @@
+{"dependencies":{"cors":"^2.8.5","dotenv":"^16.4.5","express":"^4.19.2","mongoose":"^8.4.1"},"description":"CanMyPCRun — check if your PC can run any game, estimate FPS, compare hardware. Root package exists so Vercel installs the API (serverless function) dependencies: express, cors, dotenv, mongoose.","name":"canmypcrun","private":true,"version":"1.0.0"}
