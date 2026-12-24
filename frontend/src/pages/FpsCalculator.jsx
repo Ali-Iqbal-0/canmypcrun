@@ -2,15 +2,19 @@ import { useEffect, useState } from 'react'
 import FpsChart from '../components/FpsChart.jsx'
 import { fetchGames } from '../api/games.js'
 import { GAMES } from '../data/games.js'
-import { CPUS, GPUS, RAM_OPTIONS, TEST_PC } from '../data/hardware.js'
+import { CPUS, GPUS, RAM_OPTIONS } from '../data/hardware.js'
+import { useCurrentPc } from '../data/currentPc.js'
 import { estimateFps } from '../utils/scoring.js'
 
 export default function FpsCalculator() {
   const [games, setGames] = useState(GAMES)
   const [slug, setSlug] = useState(GAMES[0].slug)
-  const [cpu, setCpu] = useState(TEST_PC.cpu)
-  const [gpu, setGpu] = useState(TEST_PC.gpu)
-  const [ram, setRam] = useState(TEST_PC.ram)
+  // CPU/GPU/RAM come from the site-wide current PC (Navbar chip follows).
+  const [currentPc, setCurrentPc] = useCurrentPc()
+  const { cpu, gpu, ram } = currentPc
+  const setCpu = (v) => setCurrentPc({ ...currentPc, cpu: v })
+  const setGpu = (v) => setCurrentPc({ ...currentPc, gpu: v })
+  const setRam = (v) => setCurrentPc({ ...currentPc, ram: v })
   const [resolution, setResolution] = useState('1080p')
   const [settings, setSettings] = useState('Medium')
 

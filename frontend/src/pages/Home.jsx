@@ -4,12 +4,11 @@ import GameCard from '../components/GameCard.jsx'
 import AdSlot from '../components/AdSlot.jsx'
 import { fetchGames } from '../api/games.js'
 import { GAMES } from '../data/games.js'
-import { CPUS, GPUS, OS_OPTIONS, RAM_OPTIONS, TEST_PC, getGpu } from '../data/hardware.js'
+import { CPUS, GPUS, OS_OPTIONS, RAM_OPTIONS, STORAGE_OPTIONS, getGpu } from '../data/hardware.js'
+import { useCurrentPc } from '../data/currentPc.js'
 import { analyzeCompatibility, estimateFps } from '../utils/scoring.js'
 
 const GTA_DEFAULT_SLUG = 'grand-theft-auto-v-legacy-pc-requirements'
-const STORAGE_OPTIONS = [128, 256, 500, 512, 1000, 2000]
-
 function defaultSlug(list) {
   return (
     list.find((g) => g.slug === GTA_DEFAULT_SLUG)?.slug ||
@@ -109,11 +108,15 @@ function CompatibilityRing({ score }) {
 export default function Home() {
   const [games, setGames] = useState(GAMES)
   const [selected, setSelected] = useState(() => defaultSlug(GAMES))
-  const [cpu, setCpu] = useState(TEST_PC.cpu)
-  const [gpu, setGpu] = useState(TEST_PC.gpu)
-  const [ram, setRam] = useState(TEST_PC.ram)
-  const [storage, setStorage] = useState(TEST_PC.storage)
-  const [os, setOs] = useState(TEST_PC.os)
+  // The hero pickers edit the site-wide current PC (Navbar chip, Analyzer,
+  // FPS Calculator, Recommendations all follow). No local copy here.
+  const [pc, setCurrentPc] = useCurrentPc()
+  const { cpu, gpu, ram, storage, os } = pc
+  const setCpu = (v) => setCurrentPc({ ...pc, cpu: v, vram: getGpu(v)?.vram ?? pc.vram })
+  const setGpu = (v) => setCurrentPc({ ...pc, gpu: v, vram: getGpu(v)?.vram ?? pc.vram })
+  const setRam = (v) => setCurrentPc({ ...pc, ram: v })
+  const setStorage = (v) => setCurrentPc({ ...pc, storage: v })
+  const setOs = (v) => setCurrentPc({ ...pc, os: v })
   const [openFaq, setOpenFaq] = useState(null)
   const [copied, setCopied] = useState(false)
 
@@ -124,12 +127,6 @@ export default function Home() {
       })
       .catch(() => {})
   }, [])
-
-  const gpuEntry = getGpu(gpu)
-  const pc = useMemo(
-    () => ({ cpu, gpu, ram, vram: gpuEntry?.vram ?? TEST_PC.vram, storage, os }),
-    [cpu, gpu, ram, storage, os, gpuEntry],
-  )
 
   const game = games.find((g) => g.slug === selected) || games[0]
   const result = game ? analyzeCompatibility(game, pc) : null
@@ -152,12 +149,12 @@ export default function Home() {
     () =>
       games.filter((g) => {
         try {
-          return analyzeCompatibility(g, TEST_PC).score >= 60 && (g.minGpuScore ?? 99) <= 20
+          return analyzeCompatibility(g, pc).score >= 60 && (g.minGpuScore ?? 99) <= 20
         } catch {
           return false
         }
       }),
-    [games],
+    [games, pc],
   )
 
   const rtx2060 = GPUS.find((g) => g.name === 'NVIDIA RTX 2060 6GB')
@@ -250,7 +247,7 @@ export default function Home() {
                 <div>
                   <label htmlFor="hero-storage" className={labelCls}>Storage (free space)</label>
                   <select id="hero-storage" value={storage} onChange={(e) => setStorage(Number(e.target.value))} className={selectCls}>
-                    {STORAGE_OPTIONS.map((s) => (
+                    {(STORAGE_OPTIONS.includes(storage) ? STORAGE_OPTIONS : [...STORAGE_OPTIONS, storage].sort((a, b) => a - b)).map((s) => (
                       <option key={s} value={s}>{s} GB</option>
                     ))}
                   </select>
@@ -359,7 +356,7 @@ export default function Home() {
             <Link to="/low-end-pcs" className="text-sm font-semibold text-accent hover:text-white">See all low-end picks →</Link>
           </div>
           <p className="mt-1 text-dim">
-            Light minimum requirements — the Test PC scores 60% or better on these.
+            Light minimum requirements — your current PC scores 60% or better on these.
           </p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {lowEnd.slice(0, 8).map((g) => (

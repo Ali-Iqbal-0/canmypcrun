@@ -174,3 +174,27 @@ canmypcrun/
     ├── data/seed.js
     └── utils/scoring.js   # canonical saturating model (identical to frontend)
 ```
+
+## Current PC (shared store) — added 24 Dec 2026
+
+One PC is the single source of truth for the whole site:
+`frontend/src/data/currentPc.js` (`canmypcrun.currentPc` in localStorage).
+`useCurrentPc()` returns `[pc, setPc]` and subscribes to the
+`canmypcrun:current-pc-changed` event + the `storage` event, so the Navbar
+chip, Home hero, Analyzer, FPS Calculator, Game Detail, Recommendations,
+Game Cards and Compare all follow a PC change instantly — including
+changes made in the PC Builder ("Set as my PC" / "Load" / "Load Test PC").
+Unknown CPU/GPU/RAM/OS values fall back to the Test PC (i5-12400F +
+RTX 2060 6GB + 16 GB); corrupted stored JSON also falls back.
+Tests: `node frontend/src/data/currentPc.test.mjs` (5 checks).
+
+Bug audit fixed the same day: Navbar chip was hardcoded; Builder Load only
+filled its own form; Analyzer started from fragile CPUS[1]/GPUS[3] indices;
+Compare's bottleneck game was GAMES[1] (Counter-Strike 2, not RDR2);
+Recommendations' AAA filter compared titles that never matched
+('Grand Theft Auto V' vs 'Grand Theft Auto V Legacy', 'Elden Ring' vs
+'ELDEN RING'); the live API base defaulted to http://localhost:5000/api
+(4 s timeout on the live site before falling back to bundled data) — now
+same-origin /api except on localhost; /game/gta-5-pc-requirements redirects
+to the canonical Steam slug (vercel.json + in-app route); sitemap now uses
+the live canmypcrun-lac.vercel.app domain.

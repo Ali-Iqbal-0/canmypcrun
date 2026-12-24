@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import { pcChipLabel, useCurrentPc } from '../data/currentPc.js'
 
 const LINKS = [
   { to: '/', label: 'Home' },
@@ -9,12 +10,13 @@ const LINKS = [
   { to: '/pc-builder', label: 'PC Builder' },
   { to: '/recommendations', label: 'Recommendations' },
   { to: '/hardware', label: 'Hardware' },
-  { to: '/recommendations', label: 'Upgrade Advisor' },
+  { to: '/recommendations#upgrade-advisor', label: 'Upgrade Advisor' },
   { to: '/guides', label: 'Guides & Best PCs' },
   { to: '/about', label: 'About' },
 ]
 
 export default function Navbar() {
+  const [pc] = useCurrentPc()
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-night/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
@@ -26,7 +28,7 @@ export default function Navbar() {
         </Link>
         <span className="hidden shrink-0 items-center gap-2 rounded-full border border-line bg-panel px-3 py-1.5 text-xs text-dim lg:flex">
           <span className="text-lime">●</span>
-          <span className="font-semibold text-ink">i5-12400F · RTX 2060 · 16GB</span>
+          <span className="font-semibold text-ink">{pcChipLabel(pc)}</span>
           <Link to="/pc-builder" className="font-semibold text-accent hover:text-white">
             Change PC
           </Link>

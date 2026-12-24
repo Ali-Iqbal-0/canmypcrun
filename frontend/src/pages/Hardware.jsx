@@ -28,8 +28,8 @@ function Table({ title, rows, columns }) {
 }
 
 export default function Hardware() {
-  const [gpuA, setGpuA] = useState(GPUS[3].name)
-  const [gpuB, setGpuB] = useState(GPUS[4].name)
+  const [gpuA, setGpuA] = useState('NVIDIA RTX 2060 6GB')
+  const [gpuB, setGpuB] = useState('NVIDIA RTX 3060 12GB')
   const a = GPUS.find((g) => g.name === gpuA)
   const b = GPUS.find((g) => g.name === gpuB)
   const diff = a && b ? a.score - b.score : 0

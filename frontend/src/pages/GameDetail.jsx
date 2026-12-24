@@ -6,6 +6,7 @@ import AdSlot from '../components/AdSlot.jsx'
 import { gradientFor } from '../components/GameCard.jsx'
 import { fetchGame } from '../api/games.js'
 import { CPUS, GPUS, RAM_OPTIONS, OS_OPTIONS, TEST_PC } from '../data/hardware.js'
+import { useCurrentPc } from '../data/currentPc.js'
 import { analyzeCompatibility, estimateFps } from '../utils/scoring.js'
 
 function ReqTable({ title, req }) {
@@ -35,7 +36,7 @@ function ReqTable({ title, req }) {
 export default function GameDetail() {
   const { slug } = useParams()
   const [game, setGame] = useState(null)
-  const [pc, setPc] = useState(TEST_PC)
+  const [pc, setPc] = useCurrentPc()
   const [resolution, setResolution] = useState('1080p')
   const [settings, setSettings] = useState('Medium')
 
@@ -139,7 +140,7 @@ export default function GameDetail() {
               {OS_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
             </select>
           </div>
-          <button onClick={() => setPc(TEST_PC)} className="rounded-lg border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+          <button onClick={() => setPc({ ...TEST_PC })} className="rounded-lg border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
             Load Test PC
           </button>
         </div>

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { GAMES } from '../data/games.js'
-import { CPUS, GPUS, TEST_PC } from '../data/hardware.js'
+import { CPUS, GPUS } from '../data/hardware.js'
 import { analyzeCompatibility, estimateFps } from '../utils/scoring.js'
 import AdSlot, { AffiliatePlaceholder } from '../components/AdSlot.jsx'
 

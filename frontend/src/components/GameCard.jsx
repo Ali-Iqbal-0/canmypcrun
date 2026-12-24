@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { TEST_PC } from '../data/hardware.js'
+import { useCurrentPc } from '../data/currentPc.js'
 import { analyzeCompatibility } from '../utils/scoring.js'
 
 const GRADIENTS = [
@@ -28,12 +28,13 @@ function scoreColor(score) {
 }
 
 export default function GameCard({ game }) {
+  const [currentPc] = useCurrentPc()
   const [imgHidden, setImgHidden] = useState(false)
   const year = game.releaseDate ? new Date(game.releaseDate).getFullYear() : null
   const priceLabel = game.priceLabel ?? (game.isFree ? 'Free to Play' : null)
   let compat = null
   try {
-    compat = analyzeCompatibility(game, TEST_PC).score
+    compat = analyzeCompatibility(game, currentPc).score
   } catch {
     compat = null
   }

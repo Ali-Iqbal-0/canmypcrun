@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CPUS, GPUS, TEST_PC } from '../data/hardware.js'
+import { CPUS, GPUS } from '../data/hardware.js'
+import { useCurrentPc } from '../data/currentPc.js'
 import { GAMES } from '../data/games.js'
 import { analyzeCompatibility, estimateFps } from '../utils/scoring.js'
 import AdSlot from '../components/AdSlot.jsx'
@@ -48,10 +49,12 @@ export default function Compare() {
   const { slug } = useParams()
   const parsed = parseSlug(slug)
   const [kind, setKind] = useState(parsed?.kind || 'gpu')
-  const [nameA, setNameA] = useState(parsed?.a || GPUS[3].name)
-  const [nameB, setNameB] = useState(parsed?.b || GPUS[5].name)
-  const [cpu, setCpu] = useState(TEST_PC.cpu)
-  const [gpu, setGpu] = useState(TEST_PC.gpu)
+  const [nameA, setNameA] = useState(parsed?.a || 'NVIDIA RTX 2060 6GB')
+  const [nameB, setNameB] = useState(parsed?.b || 'NVIDIA RTX 4060 8GB')
+  // Bottleneck calculator starts from YOUR current PC, not the fixed Test PC.
+  const [currentPc] = useCurrentPc()
+  const [cpu, setCpu] = useState(currentPc.cpu)
+  const [gpu, setGpu] = useState(currentPc.gpu)
   const [resolution, setResolution] = useState('1080p')
 
   const list = kind === 'gpu' ? GPUS : CPUS
@@ -67,11 +70,11 @@ export default function Compare() {
     if (!activeA || !activeB) return []
     return GAMES.map((g) => {
       const pcA = activeKind === 'gpu'
-        ? { ...TEST_PC, gpu: activeA.name, vram: activeA.vram }
-        : { ...TEST_PC, cpu: activeA.name }
+        ? { ...currentPc, gpu: activeA.name, vram: activeA.vram }
+        : { ...currentPc, cpu: activeA.name }
       const pcB = activeKind === 'gpu'
-        ? { ...TEST_PC, gpu: activeB.name, vram: activeB.vram }
-        : { ...TEST_PC, cpu: activeB.name }
+        ? { ...currentPc, gpu: activeB.name, vram: activeB.vram }
+        : { ...currentPc, cpu: activeB.name }
       return {
         game: g,
         scoreA: analyzeCompatibility(g, pcA).score,
@@ -80,14 +83,14 @@ export default function Compare() {
         fpsB: estimateFps(g, pcB, '1080p', 'High').avgFps,
       }
     })
-  }, [activeA, activeB, activeKind])
+  }, [activeA, activeB, activeKind, currentPc])
 
   const avgA = rows.length ? Math.round(rows.reduce((s, r) => s + r.scoreA, 0) / rows.length) : 0
   const avgB = rows.length ? Math.round(rows.reduce((s, r) => s + r.scoreB, 0) / rows.length) : 0
 
   // Bottleneck calculator: any CPU + GPU pairing, any resolution.
-  const bottleneckGame = GAMES[1] // RDR2 — demanding, shows bottlenecks clearly
-  const bottleneckPc = { cpu, gpu, ram: TEST_PC.ram, vram: GPUS.find((g) => g.name === gpu)?.vram ?? 6, storage: 500, os: 'Windows 10' }
+  const bottleneckGame = GAMES.find((g) => g.slug === 'red-dead-redemption-2-pc-requirements') || GAMES[0] // RDR2 — demanding, shows bottlenecks clearly
+  const bottleneckPc = { cpu, gpu, ram: currentPc.ram, vram: GPUS.find((g) => g.name === gpu)?.vram ?? 6, storage: currentPc.storage, os: currentPc.os }
   const bottleneckResult = analyzeCompatibility(bottleneckGame, bottleneckPc)
   const bottleneckFps = estimateFps(bottleneckGame, bottleneckPc, resolution, 'High')
   const cpuEntry = CPUS.find((c) => c.name === cpu)
@@ -121,7 +124,7 @@ export default function Compare() {
       <div className="mt-6 grid gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6 sm:grid-cols-3">
         <div>
           <label className="mb-1 block text-sm font-medium text-slate-300">Compare</label>
-          <select value={kind} onChange={(e) => { setKind(e.target.value); setNameA(e.target.value === 'gpu' ? GPUS[3].name : CPUS[1].name); setNameB(e.target.value === 'gpu' ? GPUS[5].name : CPUS[3].name) }} className={selectCls}>
+          <select value={kind} onChange={(e) => { setKind(e.target.value); setNameA(e.target.value === 'gpu' ? 'NVIDIA RTX 2060 6GB' : 'Intel Core i5-12400F'); setNameB(e.target.value === 'gpu' ? 'NVIDIA RTX 4060 8GB' : 'AMD Ryzen 5 5600') }} className={selectCls}>
             <option value="gpu">GPUs</option>
             <option value="cpu">CPUs</option>
           </select>
@@ -156,7 +159,7 @@ export default function Compare() {
       )}
 
       <p className="mt-6 text-lg text-slate-200">
-        Average compatibility across {GAMES.length} games (Test PC, only the compared part swapped):{' '}
+        Average compatibility across {GAMES.length} games (your current PC, only the compared part swapped):{' '}
         <strong className="text-white">{activeA?.name} {avgA}/100</strong> vs{' '}
         <strong className="text-white">{activeB?.name} {avgB}/100</strong>
         {avgA !== avgB && (

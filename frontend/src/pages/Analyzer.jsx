@@ -3,12 +3,17 @@ import CompatibilityResult from '../components/CompatibilityResult.jsx'
 import { fetchGames } from '../api/games.js'
 import { GAMES } from '../data/games.js'
 import { CPUS, GPUS, RAM_OPTIONS, OS_OPTIONS, TEST_PC, getGpu } from '../data/hardware.js'
+import { useCurrentPc } from '../data/currentPc.js'
 import { analyzeCompatibility } from '../utils/scoring.js'
 
 export default function Analyzer() {
   const [games, setGames] = useState(GAMES)
   const [slug, setSlug] = useState(GAMES[0].slug)
-  const [pc, setPc] = useState({ cpu: CPUS[1].name, gpu: GPUS[3].name, ram: 16, vram: 6, storage: 500, os: 'Windows 10' })
+  // Was: { cpu: CPUS[1].name, gpu: GPUS[3].name, ... } — fragile indices that
+  // silently picked whatever hardware happened to sit at those positions.
+  // Now the analyzer starts from (and edits) the site-wide current PC.
+  const [pc, setCurrentPc] = useCurrentPc()
+  const setPc = (next) => setCurrentPc(typeof next === 'function' ? next(pc) : next)
   const [checked, setChecked] = useState(false)
 
   useEffect(() => {
@@ -82,7 +87,7 @@ export default function Analyzer() {
             <button onClick={() => setChecked(true)} className="rounded-lg bg-green-500 px-6 py-3 font-semibold text-[#052e16] hover:bg-green-400">
               Check Compatibility
             </button>
-            <button onClick={() => { setPc(TEST_PC); setChecked(true) }} className="rounded-lg border border-slate-600 px-6 py-3 font-semibold text-white hover:bg-slate-800">
+            <button onClick={() => { setCurrentPc({ ...TEST_PC }); setChecked(true) }} className="rounded-lg border border-slate-600 px-6 py-3 font-semibold text-white hover:bg-slate-800">
               Test PC
             </button>
           </div>

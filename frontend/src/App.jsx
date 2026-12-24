@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Home from './pages/Home.jsx'
 import Games from './pages/Games.jsx'
@@ -90,6 +90,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/games" element={<Games />} />
+            {/* Old GTA slug (pre-42-game catalog) now redirects to the canonical Steam slug. */}
+            <Route path="/game/gta-5-pc-requirements" element={<Navigate to="/game/grand-theft-auto-v-legacy-pc-requirements" replace />} />
             <Route path="/game/:slug" element={<GameDetail />} />
             <Route path="/analyzer" element={<Analyzer />} />
             <Route path="/fps-calculator" element={<FpsCalculator />} />

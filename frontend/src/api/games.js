@@ -1,7 +1,14 @@
 import axios from 'axios'
 import { GAMES, getAllGames, getGameBySlug } from '../data/games.js'
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+// On the live site the API is same-origin (/api). The old default
+// (http://localhost:5000/api) made every live page wait for a 4s timeout
+// against the visitor's own machine before falling back to bundled data.
+const IS_LOCALHOST =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+const API_BASE =
+  import.meta.env.VITE_API_URL || (IS_LOCALHOST ? 'http://localhost:5000/api' : '/api')
 
 /**
  * Try the backend first; fall back to the bundled seed data when the
